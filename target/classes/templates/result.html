@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPX Truck Plan - Kết quả</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #eef2ff;
+            color: #0f172a;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.16), transparent 30%), #eef2ff; }
+        .page { width: 100%; padding: 32px 18px; display: flex; justify-content: center; }
+        .panel { width: 100%; max-width: 1180px; background: #ffffff; border-radius: 30px; padding: 36px; box-shadow: 0 28px 84px rgba(15, 23, 42, 0.12); }
+        .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: center; margin-bottom: 28px; }
+        .title-group { display: flex; flex-direction: column; gap: 10px; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; background: rgba(59, 130, 246, 0.12); color: #1d4ed8; border-radius: 999px; font-weight: 700; font-size: 0.9rem; }
+        h1 { margin: 0; font-size: clamp(2rem, 2.8vw, 3rem); line-height: 1.04; }
+        .subtitle { margin: 0; color: #475569; max-width: 720px; }
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 16px; border: none; padding: 0 22px; font-weight: 700; text-decoration: none; color: #ffffff; background: linear-gradient(135deg, #2563eb, #4338ca); box-shadow: 0 14px 32px rgba(37, 99, 235, 0.22); transition: transform .18s ease, box-shadow .18s ease; }
+        .button.secondary { background: #334155; }
+        .button:hover { transform: translateY(-1px); box-shadow: 0 18px 40px rgba(37, 99, 235, 0.24); }
+        .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 28px; }
+        .stat-card { padding: 22px; border-radius: 24px; background: #eff6ff; border: 1px solid rgba(148, 163, 184, 0.24); }
+        .stat-card strong { display: block; margin-bottom: 10px; font-size: 0.95rem; color: #0f172a; }
+        .stat-value { font-size: 1.75rem; font-weight: 800; color: #1d4ed8; }
+        .grid-panels { display: grid; gap: 24px; margin-bottom: 28px; grid-template-columns: 1.2fr 0.8fr; }
+        .panel-card { border-radius: 24px; padding: 22px; background: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.26); }
+        .panel-card h2 { margin-top: 0; margin-bottom: 18px; font-size: 1.15rem; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; table-layout: auto; }
+        th, td { padding: 14px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.22); vertical-align: top; }
+        th { text-align: left; font-weight: 700; color: #334155; background: rgba(248, 250, 252, 0.95); }
+        tbody tr:hover { background: rgba(59, 130, 246, 0.06); }
+        .route-path-cell { max-width: 320px; white-space: pre-wrap; word-break: break-word; line-height: 1.5; }
+        .table-scroll { width: 100%; overflow-x: auto; overflow-y: hidden; border-radius: 20px; background: #ffffff; }
+        .panel-card table { border-radius: 16px; overflow: hidden; }
+        .pagination-controls { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .pag-btn { min-width: 44px; min-height: 44px; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.35); background: #ffffff; color: #334155; font-weight: 700; cursor: pointer; transition: background .18s ease, transform .18s ease; }
+        .pag-btn:hover:not(:disabled) { background: #e0e7ff; transform: translateY(-1px); }
+        .pag-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .pag-btn.active { background: #4338ca; color: white; border-color: transparent; }
+        @media (max-width: 960px) {
+            .grid-panels { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            table { min-width: 1000px; }
+        }
+        @media (max-width: 680px) {
+            .panel { padding: 24px; }
+            .topbar { flex-direction: column; align-items: stretch; }
+            .stats { grid-template-columns: 1fr; }
+            .actions { flex-direction: column; }
+            .button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <section class="panel">
+        <div class="topbar">
+            <div class="title-group">
+                <span class="eyebrow">KẾT QUẢ LINEHAUL</span>
+                <h1>Phân tích và xuất kế hoạch xe tải tối ưu</h1>
+                <p class="subtitle">Kết quả hiển thị trực tiếp trên trình duyệt và có thể xuất ra file Excel để sử dụng trong báo cáo hoặc hệ thống quản trị vận tải.</p>
+            </div>
+            <div class="actions">
+                <a href="/download" class="button">Xuất Excel</a>
+                <a href="/" class="button secondary">Tải file khác</a>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <strong>Tổng Hub</strong>
+                <div class="stat-value" th:text="${result.totalHubs}"></div>
+            </div>
+            <div class="stat-card">
+                <strong>Tổng nhu cầu FM</strong>
+                <div class="stat-value" th:text="${result.totalFirstMiles}"></div>
+            </div>
+            <div class="stat-card">
+                <strong>Tổng nhu cầu LM</strong>
+                <div class="stat-value" th:text="${result.totalLastMiles}"></div>
+            </div>
+            <div class="stat-card">
+                <strong>Xe 5T đã dùng</strong>
+                <div class="stat-value" th:text="${result.used5T}"></div>
+            </div>
+            <div class="stat-card">
+                <strong>Xe 1T9 đã dùng</strong>
+                <div class="stat-value" th:text="${result.used1T9}"></div>
+            </div>
+            <div class="stat-card">
+                <strong>Tổng chi phí</strong>
+                <div class="stat-value" th:text="${result.totalCost}"></div>
+            </div>
+        </div>
+
+        <div class="grid-panels">
+            <div class="panel-card">
+                <h2>Phân bố Hub theo SOC</h2>
+                <table>
+                    <thead>
+                    <tr><th>SOC</th><th>Số Hub</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="entry : ${result.socCounts}">
+                        <td th:text="${entry.key}"></td>
+                        <td th:text="${entry.value}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="panel-card">
+                <h2>Ưu tiên tỉnh theo volume</h2>
+                <table>
+                    <thead>
+                    <tr><th>Tỉnh</th><th>Tổng Volume</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="entry : ${result.provinceVolumes}">
+                        <td th:text="${entry.key}"></td>
+                        <td th:text="${entry.value}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <section class="panel-card">
+            <h2>Chi tiết tuyến</h2>
+            <div class="table-scroll">
+                <table id="detailTable">
+                    <thead>
+                    <tr>
+                        <th>Tuyến</th>
+                        <th>Lộ trình</th>
+                        <th>Tỉnh</th>
+                        <th>SOC</th>
+                        <th>Xe</th>
+                        <th>FM</th>
+                        <th>LM</th>
+                        <th>Km</th>
+                        <th>Base</th>
+                        <th>Penalty</th>
+                        <th>Chi phí</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="route : ${result.routes}">
+                        <td th:text="${route.routeName}"></td>
+                        <td class="route-path-cell" th:text="${route.routePath}"></td>
+                        <td th:text="${route.province}"></td>
+                        <td th:text="${route.soc}"></td>
+                        <td th:text="${route.vehicle}"></td>
+                        <td th:text="${T(java.lang.String).format('%d', route.firstMiles)}"></td>
+                        <td th:text="${T(java.lang.String).format('%d', route.lastMiles)}"></td>
+                        <td th:text="${T(java.lang.String).format('%,.2f', route.distance)}"></td>
+                        <td th:text="${T(java.lang.String).format('%,.0f', route.baseCost)}"></td>
+                        <td th:text="${T(java.lang.String).format('%,.0f', route.penalty)}"></td>
+                        <td th:text="${T(java.lang.String).format('%,.0f', route.totalCost)}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination-controls" id="paginationControls"></div>
+        </section>
+    </section>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const rows = Array.from(document.querySelectorAll('#detailTable tbody tr'));
+        const pageSize = 20;
+        const totalPages = Math.ceil(rows.length / pageSize);
+        const controls = document.getElementById('paginationControls');
+        let currentPage = 1;
+
+        function showPage(page) {
+            currentPage = page;
+            const start = (page - 1) * pageSize;
+            const end = start + pageSize;
+            rows.forEach((row, index) => {
+                row.style.display = (index >= start && index < end) ? '' : 'none';
+            });
+            updateControls();
+        }
+
+        function updateControls() {
+            controls.innerHTML = '';
+            if (totalPages <= 1) {
+                return;
+            }
+            const prev = document.createElement('button');
+            prev.type = 'button';
+            prev.textContent = '« Trước';
+            prev.className = 'pag-btn';
+            prev.disabled = currentPage === 1;
+            prev.addEventListener('click', () => showPage(currentPage - 1));
+            controls.appendChild(prev);
+
+            for (let page = 1; page <= totalPages; page++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = page;
+                btn.className = 'pag-btn' + (page === currentPage ? ' active' : '');
+                btn.addEventListener('click', () => showPage(page));
+                controls.appendChild(btn);
+            }
+
+            const next = document.createElement('button');
+            next.type = 'button';
+            next.textContent = 'Tiếp »';
+            next.className = 'pag-btn';
+            next.disabled = currentPage === totalPages;
+            next.addEventListener('click', () => showPage(currentPage + 1));
+            controls.appendChild(next);
+        }
+
+        showPage(1);
+    });
+</script>
+</body>
+</html>
